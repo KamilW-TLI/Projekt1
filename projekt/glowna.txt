@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>KW Kamil Witkowski - Sklep</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 20px; background-color: #f0f2f5; }
+        .project-area { width: 100%; max-width: 900px; background-color: #ddd; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+        .header { background: #1a1a1a; color: #4a90e2; padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; }
+        .header-text h1 { font-size: 1.8em; }
+        .header-text p { color: #ccc; font-size: 0.85em; }
+        .cart-link { text-decoration: none; }
+        .cart-icon { background: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.2em; transition: 0.2s; }
+        .cart-icon:hover { transform: scale(1.1); }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #eee; margin-top: 1px; }
+        .card { background: white; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; transition: 0.2s; }
+        .clickable:hover { background-color: #f9f9f9; cursor: pointer; transform: translateY(-2px); }
+        .card-img { width: 100%; height: 250px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; background: #fafafa; }
+        .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .card-price { font-weight: bold; font-size: 1.3em; color: #000; }
+        .card-name { font-size: 0.85em; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="project-area">
+        <div class="header">
+            <div class="header-text">
+                <h1>KW Kamil Witkowski</h1>
+                <p>SPORT CLOTHING</p>
+            </div>
+            <a href="koszyk.html" class="cart-link">
+                <div class="cart-icon">🛒</div>
+            </a>
+        </div>
+        <div class="grid">
+            <a href="skarpetki.html" class="card clickable">
+                <div class="card-img"><img src="obrazy/skarpetki.png" alt="Skarpetki"></div>
+                <p class="card-price">39,99 zł</p>
+                <p class="card-name">Skarpetki sportowe Spider-Man</p>
+            </a>
+            <div class="card">
+                <div class="card-img"><img src="obrazy/skarpetki2.png" alt="img"></div>
+                <p class="card-price">39,99 zł</p>
+                <p class="card-name">Skarpetki sportowe Classic 3-Pack</p>
+            </div>
+            <div class="card">
+                <div class="card-img"><img src="obrazy/skarpetki3.png" alt="img"></div>
+                <p class="card-price">39,99 zł</p>
+                <p class="card-name">Skarpetki sportowe Classic 3-Pack</p>
+            </div>
+            <a href="koszulka.html" class="card clickable">
+                <div class="card-img"><img src="obrazy/koszulka.png" alt="Koszulka"></div>
+                <p class="card-price">89,99 zł</p>
+                <p class="card-name">Koszulka sportowa Training Hamster</p>
+            </a>
+            <div class="card">
+                <div class="card-img"><img src="obrazy/koszulka2.png" alt="img"></div>
+                <p class="card-price">79,99 zł</p>
+                <p class="card-name">Koszulka sportowa Active Fit</p>
+            </div>
+            <div class="card">
+                <div class="card-img"><img src="obrazy/koszulka3.png" alt="img"></div>
+                <p class="card-price">89,99 zł</p>
+                <p class="card-name">Koszulka sportowa Training Pro</p>
+            </div>
+            <a href="bokserki.html" class="card clickable">
+                <div class="card-img"><img src="obrazy/bokserki.png" alt="Bokserki"></div>
+                <p class="card-price">59,99 zł</p>
+                <p class="card-name">Bokserki sportowe Cheetos</p>
+            </a>
+            <div class="card">
+                <div class="card-img"><img src="obrazy/spodnie.png" alt="img"></div>
+                <p class="card-price">129,99 zł</p>
+                <p class="card-name">Spodnie sportowe Training Pants</p>
+            </div>
+            <div class="card">
+                <div class="card-img"><img src="obrazy/spodenki.png" alt="img"></div>
+                <p class="card-price">99,99 zł</p>
+                <p class="card-name">Spodenki sportowe Training Shorts</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

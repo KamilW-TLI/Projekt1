@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Twój Koszyk</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    padding:20px;
+    background:#f4f4f4;
+}
+
+.container{
+    background:white;
+    padding:20px;
+    max-width:500px;
+    margin:auto;
+    border-radius:8px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #eee;
+}
+
+.total{
+    font-weight:bold;
+    font-size:1.4em;
+    text-align:right;
+    margin-top:20px;
+}
+
+.btn-reset{
+    background:#ff4d4d;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    border-radius:4px;
+    width:100%;
+    margin-top:20px;
+}
+
+.btn-back{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    color:#666;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Twój Koszyk</h2>
+
+    <div id="lista"></div>
+
+    <div class="total">
+        Suma: <span id="suma">0.00</span> zł
+    </div>
+
+    <button class="btn-reset" onclick="hardReset()">
+        USUŃ WSZYSTKO I NAPRAW
+    </button>
+
+    <a href="glowna.html" class="btn-back">
+        ← Powrót do sklepu
+    </a>
+</div>
+
+<script>
+function pokaz() {
+    const listaDiv = document.getElementById('lista');
+    const sumaSpan = document.getElementById('suma');
+
+    let koszyk = JSON.parse(localStorage.getItem('cart')) || [];
+
+    if (koszyk.length === 0) {
+        listaDiv.innerHTML = "<p>Koszyk jest pusty.</p>";
+        sumaSpan.innerText = "0.00";
+        return;
+    }
+
+    let html = "";
+    let suma = 0;
+
+    koszyk.forEach(produkt => {
+        html += `
+            <div class="item">
+                <span>${produkt.name}</span>
+                <span>${produkt.price.toFixed(2)} zł</span>
+            </div>
+        `;
+        suma += produkt.price;
+    });
+
+    listaDiv.innerHTML = html;
+    sumaSpan.innerText = suma.toFixed(2);
+}
+
+function hardReset() {
+    localStorage.clear();
+    alert("Pamięć wyczyszczona! Teraz dodaj produkty od nowa.");
+    location.reload();
+}
+
+window.onload = pokaz;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; padding: 40px; text-align: center; }
+        .price { font-size: 1.5em; font-weight: bold; margin: 20px 0; }
+        button { padding: 12px 25px; cursor: pointer; background: #1a1a1a; color: white; border: none; border-radius: 4px; font-weight: bold; }
+        button:hover { background: #4a90e2; }
+        .back { display: block; margin-top: 20px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <img src="obrazy/skarpetki.png" style="max-width:400px;">
+    <h1>Skarpetki Spider-Man</h1>
+    <p class="price">39,99 zł</p>
+    <button onclick="addToCart('Skarpetki Spider-Man', 39.99)">DODAJ DO KOSZYKA</button>
+    <a href="glowna.html" class="back">← Powrót do sklepu</a>
+    <script>
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push({ name: name, price: parseFloat(price) });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert("Dodano do koszyka: " + name);
+        }
+    </script>
+</body>
+</html>
